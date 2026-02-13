@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Ma Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+}
+
+/* Animation titre */
+h1 {
+    font-size: 2.5rem;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.counter-box {
+    margin-top: 20px;
+    font-size: 1.2rem;
+}
+
+input {
+    padding: 10px;
+    border-radius: 15px;
+    border: none;
+    text-align: center;
+    font-size: 16px;
+    width: 80px;
+}
+
+.buttons {
+    margin-top: 40px;
+    position: relative;
+    width: 100%;
+    height: 200px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #ff2e63;
+    color: white;
+    display: none;
+}
+
+#yesBtn:hover {
+    transform: scale(1.2);
+}
+
+#noBtn {
+    background-color: #444;
+    color: white;
+    position: absolute;
+    left: 60%;
+    top: 50%;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 1.8rem;
+    display: none;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Coeurs animés */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Meriam veux-tu être ma valentine ? 💖</h1>
+
+<div class="counter-box">
+    <label>How many hot pics ? 🔥</label><br><br>
+    <input type="number" id="picInput" min="0" placeholder="0">
+</div>
+
+<div class="buttons">
+    <button id="yesBtn">Yes 💘</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<div class="message" id="message">
+    💍  promis c'est promis  💖
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const picInput = document.getElementById("picInput");
+const buttonZone = document.querySelector(".buttons");
+
+// Fonction pour déplacer un bouton dans la zone
+function moveButtonInside(button) {
+    const zoneWidth = buttonZone.clientWidth - button.offsetWidth;
+    const zoneHeight = buttonZone.clientHeight - button.offsetHeight;
+
+    const x = Math.random() * zoneWidth;
+    const y = Math.random() * zoneHeight;
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+// NO fuit toujours
+noBtn.addEventListener("mouseover", () => moveButtonInside(noBtn));
+noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    moveButtonInside(noBtn);
+});
+noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveButtonInside(noBtn);
+});
+
+// YES comportement dynamique
+picInput.addEventListener("input", () => {
+    if (parseInt(picInput.value) >= 4) {
+        yesBtn.style.display = "inline-block";
+        yesBtn.style.position = "relative";
+        yesBtn.onmouseover = null; // arrête de fuir
+    } else {
+        yesBtn.style.display = "inline-block";
+        yesBtn.style.position = "absolute";
+        yesBtn.onmouseover = () => moveButtonInside(yesBtn);
+    }
+});
+
+// Message + coeurs si YES cliqué
+yesBtn.addEventListener("click", () => {
+    if (parseInt(picInput.value) >= 4) {
+        message.style.display = "block";
+        createHearts();
+    }
+});
+
+// Génération de coeurs
+function createHearts() {
+    for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+}
+</script>
+
+
+</body>
+</html>
